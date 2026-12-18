@@ -1,8 +1,11 @@
 [Unit]
-Description=Disable bdprochot
+Description=Disable BD PROCHOT (MSR 0x1FC)
+After=multi-user.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
 
 [Service]
-ExecStart=/usr/bin/bdprochot.sh
+Type=oneshot
+ExecStartPre=/usr/sbin/modprobe msr
+ExecStart=/usr/sbin/wrmsr -a 0x1FC 0x14004d
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=multi-user.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
