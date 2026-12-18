@@ -29,4 +29,4 @@ Check that the register (14004d) has been applied across all CPU threads:
 
 ```bash
 sudo rdmsr -a 0x1FC
-``
+```
