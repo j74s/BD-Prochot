@@ -9,7 +9,7 @@ This single `systemd` service clears bit `0` of MSR `0x1FC` (`MSR_POWER_CTL`) ac
 Run the following command to automatically install `msr-tools`, download `bdprochot.service`, and enable it:
 
 ```bash
-curl -fsSL https://githubusercontent.com | bash
+curl -fsSL https://raw.githubusercontent.com/j74s/BD-Prochot/main/install.sh | bash
 ```
 
 > **Note:** If Secure Boot is enabled, the Linux kernel's lockdown mode may block `wrmsr` (`Operation not permitted`). Disable Secure Boot in BIOS/UEFI if needed.
